@@ -62,8 +62,8 @@ export class MyApp {
 		this.smaaPass.enabled = enabled;
 
 		/* If the SMAA pass doesn't do its job anymore, the render pass (or some
-		other pass) must take action! If the SMAA pass was reactivated, the render
-		pass must render to the internal frame buffer again. */
+		other pass) must take action! If the SMAA pass was reactivated, the
+		render pass must render to the internal frame buffer again. */
 		this.renderPass.renderToScreen = !enabled;
 
 	}
