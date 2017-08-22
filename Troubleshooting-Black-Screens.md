@@ -77,7 +77,7 @@ export class MyApp {
 	/**
 	 * Renders all effects.
 	 *
-	 * @param {Number} delta - The time between the last frame and the current one in seconds.
+	 * @param {Number} delta - The frame delta time in seconds.
 	 */
 
 	render(delta){
