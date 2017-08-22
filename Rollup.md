@@ -10,4 +10,4 @@ This library relies on Rollup for bundling. An example configuration file can be
 }
 ```
 
-For more information on how configure Rollup, see the official [Rollup documentation](https://rollupjs.org/#command-line-reference).
+For more information on how to configure Rollup, see the official [Rollup documentation](https://rollupjs.org/#command-line-reference).
