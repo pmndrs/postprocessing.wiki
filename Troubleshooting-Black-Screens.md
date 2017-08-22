@@ -57,6 +57,12 @@ export class MyApp {
 
 	}
 
+	/**
+	 * Sets the state of the SMAA pass.
+	 *
+	 * @param {Boolean} enabled - Whether the SMAA pass should be enabled.
+	 */
+
 	setSMAAEnabled(enabled) {
 
 		this.smaaPass.enabled = enabled;
@@ -67,6 +73,12 @@ export class MyApp {
 		this.renderPass.renderToScreen = !enabled;
 
 	}
+
+	/**
+	 * Renders all effects.
+	 *
+	 * @param {Number} delta - The time between the last frame and the current one in seconds.
+	 */
 
 	render(delta){
 
