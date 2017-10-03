@@ -39,4 +39,6 @@ All of these tasks are intertwined. By overriding the `render` method you define
 
 As stated in the [docs](https://vanruesc.github.io/postprocessing/public/docs/), the `render` method gains access to a `readBuffer` as well as a `writeBuffer`. Reading from and writing to the same render target should be avoided. Therefore, two seperate yet identical buffers are used. The `EffectComposer` does not know into which buffer your pass renders its results. This means that your pass needs to explicitly tell the composer whether the `readBuffer` should be swapped with the `writeBuffer` after it is done rendering so that the next pass can find your results in the `readBuffer`.
 
+*Note that Passes don't have to use the buffers that are provided in the render method. Writing self-contained render-to-texture passes is also a feasible option.*
+
 For reference, take a look at the existing [passes](https://github.com/vanruesc/postprocessing/tree/master/src/passes).
