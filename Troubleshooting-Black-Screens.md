@@ -5,7 +5,7 @@ Every pass you add to the composer has an undisputable `renderToScreen` flag whi
 Here's an example:
 
 ```js
-import { EffectComposer, RenderPass, SMAAPass } from "postprocessing";
+import { EffectComposer, RenderPass, FilmPass } from "postprocessing";
 
 /**
  * My App.
@@ -43,32 +43,32 @@ export class MyApp {
 		this.composer.addPass(this.renderPass);
 
 		/**
-		 * My SMAA pass.
+		 * My Film pass.
 		 *
-		 * @type {SMAAPass}
+		 * @type {FilmPass}
 		 * @private
 		 */
 
-		this.smaaPass = new SMAAPass();
+		this.filmPass = new FilmPass();
 
 		// You only need to decide once if this pass renders to screen.
-		this.smaaPass.renderToScreen = true;
-		this.composer.addPass(this.smaaPass);
+		this.filmPass.renderToScreen = true;
+		this.composer.addPass(this.filmPass);
 
 	}
 
 	/**
-	 * Sets the state of the SMAA pass.
+	 * Sets the state of the Film pass.
 	 *
-	 * @param {Boolean} enabled - Whether the SMAA pass should be enabled.
+	 * @param {Boolean} enabled - Whether the Film pass should be enabled.
 	 */
 
-	setSMAAEnabled(enabled) {
+	setFilmEnabled(enabled) {
 
-		this.smaaPass.enabled = enabled;
+		this.filmPass.enabled = enabled;
 
-		/* If the SMAA pass doesn't do its job anymore, the render pass (or some
-		other pass) must take action! If the SMAA pass was reactivated, the
+		/* If the Film pass doesn't do its job anymore, the render pass (or some
+		other pass) must take action! If the Film pass was reactivated, the
 		render pass must render to the internal frame buffer again. */
 		this.renderPass.renderToScreen = !enabled;
 
