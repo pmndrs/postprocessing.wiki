@@ -3,7 +3,8 @@ This library relies on Rollup for bundling. An example configuration file can be
 ```js
 "devDependencies": {
 	"babel-core": "x.x.x",
-	"babel-preset-es2015-rollup": "x.x.x",
+	"babel-plugin-external-helpers": "x.x.x",
+	"babel-preset-env": "x.x.x",
 	"rollup": "x.x.x",
 	"rollup-plugin-babel": "x.x.x",
 	"rollup-plugin-node-resolve": "x.x.x"
