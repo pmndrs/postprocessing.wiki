@@ -10,5 +10,3 @@ For more information on how to setup Webpack, take a look at the [example Webpac
 	"webpack": "x.x.x"
 }
 ```
-
-Instead of the recommended `babel-preset-env`, you could also use `babel-preset-es2015`.
