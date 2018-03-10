@@ -24,7 +24,7 @@ const myShaderMaterial = new ShaderMaterial({
 const myShaderPass = new ShaderPass(myShaderMaterial, "myInputSampler");
 ```
 
-An example that uses the [Kaleidoscope Shader](https://threejs.org/examples/js/shaders/KaleidoShader.js) from the three.js examples together with the `ShaderPass` can be found [here](https://jsfiddle.net/xjn8ucks/).
+An example that uses the [Kaleidoscope Shader](https://threejs.org/examples/js/shaders/KaleidoShader.js) from the three.js examples together with the `ShaderPass` can be found [here](https://jsfiddle.net/xjn8ucks/8/).
 
 #### Extending Pass
 
