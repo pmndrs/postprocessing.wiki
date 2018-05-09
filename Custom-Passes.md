@@ -28,16 +28,16 @@ An example that uses the [Kaleidoscope Shader](https://threejs.org/examples/js/s
 
 #### Extending Pass
 
-More complex passes often use more than one `ShaderMaterial` or require additional programming. By extending the `Pass` class you can decide what happens with your pass during resizing, initialisation and rendering.  
+More complex passes often use more than one `ShaderMaterial` or require additional programming. By extending the `Pass` class you can decide what happens with your pass during resizing, initialization and rendering.  
 
 There are three points that need to be taken care of when creating a custom pass:
  - Override the `render` method
- - Assign a `ShaderMaterial` to the `quad` that fills the screen
- - Set `needsSwap` to `true` if your pass renders to the `writeBuffer`
+ - Assign a `ShaderMaterial` to the fullscreen `material`
+ - Set `needsSwap` to `false` if your pass never renders to the `outputBuffer`
 
-All of these tasks are intertwined. By overriding the `render` method you define where your result is rendered to. You can assign different materials to the screen `quad` for multiple independent render operations or you can assign only one material in the constructor. You're also free to create custom render targets in your pass and you don't have to worry about destroying them thanks to the already implemented `dispose` method that every pass inherits from `Pass`.
+All of these tasks are intertwined. By overriding the `render` method you define where your result is rendered to. You can assign different materials to the screen fullscreen `material` for multiple independent render operations or you can assign only one material in the constructor. You're also free to create custom render targets in your pass and you don't have to worry about destroying them later thanks to the already implemented `dispose` method that every pass inherits from `Pass`.
 
-As stated in the [docs](https://vanruesc.github.io/postprocessing/public/docs/), the `render` method gains access to a `readBuffer` as well as a `writeBuffer`. Reading from and writing to the same render target should be avoided. Therefore, two seperate yet identical buffers are used. The `EffectComposer` does not know into which buffer your pass renders its results. This means that your pass needs to explicitly tell the composer whether the `readBuffer` should be swapped with the `writeBuffer` after it is done rendering so that the next pass can find your results in the `readBuffer`.
+As stated in the [docs](https://vanruesc.github.io/postprocessing/public/docs/), the `render` method gains access to an `inputBuffer` as well as an `outputBuffer`. Reading from and writing to the same render target should be avoided. Therefore, two seperate yet identical buffers are used. The `EffectComposer` expects your pass to render its result to the `outputBuffer`. After your pass has finished rendering, the `outputBuffer` will be swapped with the `inputBuffer` so that the next pass can find the result in the `inputBuffer`. If your pass doesn't write to the `outputBuffer`, you need to set `needsSwap` to `false`. Otherwise, the image in the input buffer will be lost.
 
 *Note that Passes don't have to use the buffers that are provided in the render method. Writing self-contained render-to-texture passes is also a feasible option.*
 
