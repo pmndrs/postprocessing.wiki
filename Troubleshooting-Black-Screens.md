@@ -5,7 +5,7 @@ Every pass you add to the composer has an undisputable `renderToScreen` flag whi
 Here's an example:
 
 ```js
-import { EffectComposer, RenderPass, FilmPass } from "postprocessing";
+import { EffectComposer, EffectPass, RenderPass } from "postprocessing";
 
 /**
  * My App.
@@ -19,9 +19,10 @@ export class MyApp {
 	 * @param {Scene} scene - A scene.
 	 * @param {Camera} camera - A camera.
 	 * @param {WebGLRenderer} renderer- A renderer.
+	 * @param {...Effect} effects - Some effects.
 	 */
 
-	constructor(scene, camera, renderer) {
+	constructor(scene, camera, renderer, ...effect) {
 
 		/**
 		 * My composer.
@@ -43,33 +44,33 @@ export class MyApp {
 		this.composer.addPass(this.renderPass);
 
 		/**
-		 * My Film pass.
+		 * My effect pass.
 		 *
-		 * @type {FilmPass}
+		 * @type {EffectPass}
 		 * @private
 		 */
 
-		this.filmPass = new FilmPass();
+		this.effectPass = new EffectPass(camera, ...effects);
 
 		// You only need to decide once if this pass renders to screen.
-		this.filmPass.renderToScreen = true;
-		this.composer.addPass(this.filmPass);
+		this.effectPass.renderToScreen = true;
+		this.composer.addPass(this.effectPass);
 
 	}
 
 	/**
-	 * Sets the state of the Film pass.
+	 * Sets the state of the effect pass.
 	 *
-	 * @param {Boolean} enabled - Whether the Film pass should be enabled.
+	 * @param {Boolean} enabled - Whether the effect pass should be enabled.
 	 */
 
-	setFilmEnabled(enabled) {
+	setEffectsEnabled(enabled) {
 
-		this.filmPass.enabled = enabled;
+		this.effectPass.enabled = enabled;
 
-		/* If the Film pass doesn't do its job anymore, the render pass (or some
-		other pass) must take action! If the Film pass was reactivated, the
-		render pass must render to the internal frame buffer again. */
+		/* If the pass doesn't do its job anymore, the render pass (or some
+		other pass) must take action! If the pass gets reactivated, the render
+		pass must render to the internal frame buffer again. */
 		this.renderPass.renderToScreen = !enabled;
 
 	}
