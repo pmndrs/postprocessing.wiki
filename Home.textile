@@ -4,6 +4,7 @@
 
 *Development*
 [[Troubleshooting Black Screens]]
+[[Custom Effects]]
 [[Custom Passes]]
 
 *WebVR*
