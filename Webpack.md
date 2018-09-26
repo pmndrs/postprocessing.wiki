@@ -4,9 +4,9 @@ For more information on how to setup Webpack, take a look at the [example Webpac
 
 ```js
 "devDependencies": {
-	"babel-core": "x.x.x",
+	"@babel/core": "x.x.x",
+	"@babel/preset-env": "x.x.x",
 	"babel-loader": "x.x.x",
-	"babel-preset-env": "x.x.x",
 	"webpack": "x.x.x"
 }
 ```
