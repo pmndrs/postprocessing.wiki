@@ -73,7 +73,7 @@ Effects may also provide a vertex shader that implements the following function:
 ```glsl
 void mainSupport();
 ```
-However, most effect do not need a vertex shader.
+However, most effects do not need a vertex shader.
 
 ### Effect Attributes
 
