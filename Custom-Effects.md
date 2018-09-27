@@ -6,7 +6,7 @@ Just like passes, effects may perform initialization tasks, react to render size
 
 ### TL;DR
 
-<details><summary>Full Code Example</summary>
+<details><summary>Code Example</summary>
 <p>
 
 ##### shader.frag
@@ -48,8 +48,6 @@ export class CustomEffect extends Effect {
 
 ```
 
----
-
 </p>
 </details>
 
@@ -65,7 +63,8 @@ void mainUv(const inout vec2 uv);
 If the effect relies on depth, it must implement a slightly different `mainImage` function:
 
 ```glsl
-void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth, out vec4 outputColor);
+void mainImage(const in vec4 inputColor, const in vec2 uv,
+	const in float depth, out vec4 outputColor);
 ```
 
 Effects may also provide a vertex shader that implements the following function:
@@ -79,7 +78,7 @@ However, most effects do not need a vertex shader.
 
 Some effects perform special operations inside the fragment shader or require additional resources. There are currently two [EffectAttributes](https://vanruesc.github.io/postprocessing/public/docs/variable/index.html#static-variable-EffectAttribute) available: `CONVOLUTION` and `DEPTH`. Most effects do not need to specify any attributes.
 
-Effects that fetch additional samples from the input buffer inside the fragment shader must specify the `CONVOLUTION` attribute. To prevent bad results, it is not allowed to have more than one effect with this attribute per `EffectPass`. Convolution effects are also incompatible with effects that transform UV coordinates inside the fragment shader.
+Effects that fetch additional samples from the input buffer inside the fragment shader must specify the `CONVOLUTION` attribute. To prevent bad results, it is not allowed to have more than one effect with this attribute per `EffectPass`. Convolution effects are also incompatible with effects that implement the `mainUv` function.
 
 The `DEPTH` attribute must be specified by effects that require a depth texture. When the `EffectPass` encounters an effect with this attribute, it will request a depth texture from the `EffectComposer`. Inside the fragment shader, depth will only be read once and the value will be provided to your `mainImage` function.
 
