@@ -6,7 +6,7 @@ There are two options for creating custom passes. You can either rely on the gen
 
 ### ShaderPass
 
-The `ShaderPass` expects an instance of `ShaderMaterial` as its first argument. The second argument specifies the name of the texture sampler uniform of the shader you provide. This name defaults to `inputBuffer` and the `ShaderPass` binds the `inputBuffer` to this uniform.
+The `ShaderPass` expects an instance of `ShaderMaterial` as its first argument. The second argument specifies the name of the texture sampler uniform of the shader you provide. This name defaults to `"inputBuffer"` and the `ShaderPass` binds the `inputBuffer` to this uniform.
 
 In order to render a simple `ShaderMaterial`, you have to pass your shader object (uniforms, defines, fragment and vertex shader code) to `ShaderMaterial` and then pass that material instance to `ShaderPass`. Depending on the material you use, you may have to adjust the name of the input texture.
 
@@ -34,7 +34,7 @@ More complex passes sometimes require additional programming. By extending the `
 
 The minimum requirement to create a custom pass is to override the `render` method. You may also need to set the `needsSwap` flag to `false` if your pass never renders to the `outputBuffer`. If you're creating a fullscreen effect, you'll need to assign a fullscreen `Material` by using the `setFullscreenMaterial(Material)` method. You may also create custom render targets in your pass.
 
-Inside the [render method](https://vanruesc.github.io/postprocessing/public/docs/class/src/passes/Pass.js~Pass.html#instance-method-render) you have acces to an `inputBuffer` as well as an `outputBuffer`. Reading from and writing to the same render target should be avoided. Therefore, two seperate yet identical buffers are used. The `EffectComposer` expects your pass to render its result to the `outputBuffer`. After your pass has finished rendering, the `outputBuffer` will be swapped with the `inputBuffer` so that the next pass can find the result in the `inputBuffer`. If your pass doesn't write to the `outputBuffer`, you need to set `needsSwap` to `false`. Otherwise, the image in the input buffer will be lost.
+Inside the [render method](https://vanruesc.github.io/postprocessing/public/docs/class/src/passes/Pass.js~Pass.html#instance-method-render) you have access to an `inputBuffer` as well as an `outputBuffer`. Reading from and writing to the same render target should be avoided. Therefore, two seperate yet identical buffers are used. The `EffectComposer` expects your pass to render its result to the `outputBuffer`. After your pass has finished rendering, the `outputBuffer` will be swapped with the `inputBuffer` so that the next pass can find the result in the `inputBuffer`. If your pass doesn't write to the `outputBuffer`, you need to set `needsSwap` to `false`. Otherwise, the image in the input buffer will be lost.
 
 *Note that Passes don't have to use the buffers that are provided in the render method. Writing self-contained render-to-texture passes is also a feasible option.*
 
