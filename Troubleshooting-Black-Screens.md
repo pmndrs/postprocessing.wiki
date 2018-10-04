@@ -22,7 +22,7 @@ export class MyApp {
 	 * @param {...Effect} effects - Some effects.
 	 */
 
-	constructor(scene, camera, renderer, ...effect) {
+	constructor(scene, camera, renderer, ...effects) {
 
 		/**
 		 * My composer.
