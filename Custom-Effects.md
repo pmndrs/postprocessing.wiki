@@ -57,7 +57,7 @@ Every effect must provide a fragment shader that implements at least one of thes
 
 ```glsl
 void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor);
-void mainUv(const inout vec2 uv);
+void mainUv(inout vec2 uv);
 ```
 
 If the effect relies on depth, it must implement a slightly different `mainImage` function:
