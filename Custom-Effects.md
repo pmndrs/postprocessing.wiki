@@ -60,7 +60,7 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor)
 void mainUv(inout vec2 uv);
 ```
 
-If the effect relies on depth, it must implement a slightly different `mainImage` function:
+If the effect relies on depth, it can choose to implement a slightly different `mainImage` function:
 
 ```glsl
 void mainImage(const in vec4 inputColor, const in vec2 uv,
