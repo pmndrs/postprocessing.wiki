@@ -78,7 +78,7 @@ However, most effects do not need a vertex shader.
 
 Some effects perform special operations inside the fragment shader or require additional resources. There are currently two [EffectAttributes](https://vanruesc.github.io/postprocessing/public/docs/variable/index.html#static-variable-EffectAttribute) available: `CONVOLUTION` and `DEPTH`. Most effects do not need to specify any attributes.
 
-<details><summary>Attributes can be concatenated using the bitwise OR operator</summary>
+<details><summary>Attributes can be concatenated using the bitwise OR operator.</summary>
 <p>
 
 ```js
