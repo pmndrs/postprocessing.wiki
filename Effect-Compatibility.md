@@ -1,4 +1,12 @@
-The `EffectPass` prevents bad combinations of effects. On a technical level, every effect could easily be merged, but some combinations will produce undesired results. The following example shows a combination of a `BokehEffect` and an `SMAAEffect`, in that order, which produces subtle artifacts:
+# Incompatible Effects
+
+> The `EffectPass` prevents bad combinations of effects and informs the user if there's an issue.
+
+The effects that cannot be merged __with each other__ are `BokehEffect`, `RealisticBokehEffect`, `ChromaticAberrationEffect`, `GlitchEffect`, `PixelationEffect`, `ShockWaveEffect` and `SMAAEffect`. To use those effects together, you'll have to use multiple `EffectPass` instances.
+
+# Discontinuities
+
+On a technical level, every effect could easily be merged, but some combinations will produce undesired results. The following example shows a combination of a `BokehEffect` and an `SMAAEffect`, in that order, which produces subtle artifacts:
 
 <img src="https://vanruesc.github.io/postprocessing/public/demo/images/bokeh-smaa.png" alt="Bokeh-SMAA">
 
