@@ -78,11 +78,8 @@ However, most effects do not need a vertex shader.
 
 Some effects perform special operations inside the fragment shader or require additional resources. There are currently two [EffectAttributes](https://vanruesc.github.io/postprocessing/public/docs/variable/index.html#static-variable-EffectAttribute) available: `CONVOLUTION` and `DEPTH`. Most effects do not need to specify any attributes.
 
-Effects that fetch additional samples from the input buffer inside the fragment shader must specify the `CONVOLUTION` attribute. To prevent bad results, it is not allowed to have more than one effect with this attribute per `EffectPass`. Convolution effects are also incompatible with effects that implement the `mainUv` function.
-
-The `DEPTH` attribute must be specified by effects that require a depth texture. When the `EffectPass` encounters an effect with this attribute, it will request a depth texture from the `EffectComposer`. Inside the fragment shader, depth will only be read once and the value will be provided to your `mainImage` function.
-
-Attributes can be concatenated using the bitwise OR operator:
+<details><summary>Attributes can be concatenated using the bitwise OR operator</summary>
+<p>
 
 ```js
 class MyEffect extends Effect {
@@ -97,6 +94,17 @@ class MyEffect extends Effect {
 
 }
 ```
+
+</p>
+</details>
+
+#### Convolution
+
+Effects that fetch additional samples from the input buffer inside the fragment shader must specify the `CONVOLUTION` attribute. To prevent bad results, it is not allowed to have more than one effect with this attribute per `EffectPass`. Convolution effects are also incompatible with effects that implement the `mainUv` function. The `EffectPass` will warn you when it encounters incompatible effects.
+
+#### Depth
+
+The `DEPTH` attribute must be specified by effects that require a depth texture. When the `EffectPass` encounters an effect with this attribute, it will request a depth texture from the `EffectComposer`. If your fragment shader implements the depth variant of the `mainImage` function, depth will be read automatically and the value will be provided to your `mainImage` function. In case you wish to sample depth at another coordinate, use the predefined `float readDepth(const in vec2 uv)` function.
 
 ### Uniforms, Macros and Varyings
 
