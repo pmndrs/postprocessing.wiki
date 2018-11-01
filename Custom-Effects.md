@@ -1,4 +1,4 @@
-### Introduction
+## Introduction
 
 [Effects](https://vanruesc.github.io/postprocessing/public/docs/class/src/effects/Effect.js~Effect.html) are lightweight fullscreen passes. They can be combined using the [EffectPass](https://vanruesc.github.io/postprocessing/public/docs/class/src/passes/EffectPass.js~EffectPass.html).
 
@@ -51,7 +51,7 @@ export class CustomEffect extends Effect {
 </p>
 </details>
 
-### Function Signatures
+## Function Signatures
 
 Every effect must provide a fragment shader that implements at least one of these two functions:
 
@@ -74,7 +74,7 @@ void mainSupport();
 ```
 However, most effects do not need a vertex shader.
 
-### Effect Attributes
+## Effect Attributes
 
 Some effects perform special operations inside the fragment shader or require additional resources. There are currently two [EffectAttributes](https://vanruesc.github.io/postprocessing/public/docs/variable/index.html#static-variable-EffectAttribute) available: `CONVOLUTION` and `DEPTH`. Most effects do not need to specify any attributes.
 
@@ -98,15 +98,15 @@ class MyEffect extends Effect {
 </p>
 </details>
 
-#### Convolution
+### Convolution
 
 Effects that fetch additional samples from the input buffer inside the fragment shader must specify the `CONVOLUTION` attribute. To prevent bad results, it is not allowed to have more than one effect with this attribute per `EffectPass`. Convolution effects are also incompatible with effects that implement the `mainUv` function. The `EffectPass` will warn you when it encounters incompatible effects.
 
-#### Depth
+### Depth
 
 The `DEPTH` attribute must be specified by effects that require a depth texture. When the `EffectPass` encounters an effect with this attribute, it will request a depth texture from the `EffectComposer`. If your fragment shader implements the depth variant of the `mainImage` function, depth will be read automatically and the value will be provided to your `mainImage` function. In case you wish to sample depth at another coordinate, use the predefined `float readDepth(const in vec2 uv)` function.
 
-### Uniforms, Macros and Varyings
+## Uniforms, Macros and Varyings
 
 All shaders have access to the following uniforms:
 
