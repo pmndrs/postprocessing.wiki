@@ -1,34 +1,40 @@
-### Introduction
+## Introduction
 
 At a closer look, passes can be divided into four groups. The first group consists of passes that render normal scenes like the [RenderPass](https://vanruesc.github.io/postprocessing/public/docs/class/src/passes/RenderPass.js~RenderPass.html) and [MaskPass](https://vanruesc.github.io/postprocessing/public/docs/class/src/passes/MaskPass.js~MaskPass.html). The second type doesn't render anything, but performs supporting operations. For example, the [ClearMaskPass](https://vanruesc.github.io/postprocessing/public/docs/class/src/passes/ClearMaskPass.js~ClearMaskPass.html) belongs to that group. Passes that render special textures make up the third group. GPGPU passes are a good example for this group. The fourth and most prominent group contains the fullscreen effect passes. If you want to make a pass that belongs to the last group, you should consider creating an [Effect](https://github.com/vanruesc/postprocessing/wiki/Custom-Effects) instead.
 
 There are two options for creating custom passes. You can either rely on the general-purpose [ShaderPass](https://vanruesc.github.io/postprocessing/public/docs/class/src/passes/ShaderPass.js~ShaderPass.html) or extend [Pass](https://vanruesc.github.io/postprocessing/public/docs/class/src/passes/Pass.js~Pass.html).
 
-### ShaderPass
+## ShaderPass
 
 The `ShaderPass` expects an instance of `ShaderMaterial` as its first argument. The second argument specifies the name of the texture sampler uniform of the shader you provide. This name defaults to `"inputBuffer"` and the `ShaderPass` binds the `inputBuffer` to this uniform.
 
 In order to render a simple `ShaderMaterial`, you have to pass your shader object (uniforms, defines, fragment and vertex shader code) to `ShaderMaterial` and then pass that material instance to `ShaderPass`. Depending on the material you use, you may have to adjust the name of the input texture.
 
+<details><summary>ShaderPass Code Example</summary>
+<p>
+
 ```js
-import { ShaderMaterial } from "three";
+import { ShaderMaterial, Uniform } from "three";
 import { ShaderPass } from "postprocessing";
 
 const myShaderMaterial = new ShaderMaterial({
 
-	defines: { ... },
-	uniforms: { ... }
-	vertexShader: `...`,
-	fragmentShader: `...`
+	defines: { LABEL: "value" },
+	uniforms: { property: new Uniform(0) }
+	vertexShader: "...",
+	fragmentShader: "..."
 
 });
 
 const myShaderPass = new ShaderPass(myShaderMaterial, "tDiffuse");
 ```
 
+</p>
+</details><br>
+
 An example that uses the [Kaleidoscope Shader](https://threejs.org/examples/js/shaders/KaleidoShader.js) from the three.js examples together with the `ShaderPass` can be found [here](https://jsfiddle.net/2dhjp8pj/15/).
 
-### Extending Pass
+## Extending Pass
 
 More complex passes sometimes require additional programming. By extending the `Pass` class you can decide what happens with your pass during resizing, initialization and rendering.  
 
@@ -38,7 +44,8 @@ Inside the [render method](https://vanruesc.github.io/postprocessing/public/docs
 
 *Note that Passes don't have to use the buffers that are provided in the render method. Writing self-contained render-to-texture passes is also a feasible option.*
 
-##### Code Example
+<details><summary>Custom Pass Code Example</summary>
+<p>
 
 ```javascript
 import { Pass } from "postprocessing";
@@ -56,11 +63,16 @@ export class MyPass extends Pass {
 
 	render(renderer, inputBuffer, outputBuffer, delta, stencilTest) {
 
-		this.getFullscreenMaterial().uniforms.inputBuffer.value = inputBuffer.texture;
-		renderer.render(this.scene, this.camera, this.renderToScreen ? null : outputBuffer);
+		const material = this.getFullscreenMaterial();
+		material.uniforms.inputBuffer.value = inputBuffer.texture;
+
+		const target = this.renderToScreen ? null : outputBuffer;
+		renderer.render(this.scene, this.camera, target);
 
 	}
 
 }
-
 ```
+
+</p>
+</details>
