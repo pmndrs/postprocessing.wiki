@@ -1,4 +1,4 @@
-The `EffectPass` prevents bad combinations of effects. But why are some effects incompatible with others? On a technical level, every effect could easily be merged, but some combinations will produce bad results. The following example shows a combination of a `BokehEffect` and an `SMAAEffect`, in that order:
+The `EffectPass` prevents bad combinations of effects. On a technical level, every effect could easily be merged, but some combinations will produce undesired results. The following example shows a combination of a `BokehEffect` and an `SMAAEffect`, in that order, which produces subtle artifacts:
 
 <img src="https://vanruesc.github.io/postprocessing/public/demo/images/bokeh-smaa.png" alt="Bokeh-SMAA">
 
@@ -6,4 +6,4 @@ Both effects fetch samples from the input buffer to calculate the new pixel. Thi
 
 <img src="https://vanruesc.github.io/postprocessing/public/demo/images/smaa-bokeh.png" alt="SMAA-Bokeh">
 
-Notice how the discontinuities from earlier disappeared. However, this time the `SMAAEffect` was swallowed altogether by the `BokehEffect` because it drew data from the input buffer.
+Notice how the discontinuities from earlier disappeared. However, this time the `SMAAEffect` was swallowed by the `BokehEffect` because it drew data from the input buffer.
