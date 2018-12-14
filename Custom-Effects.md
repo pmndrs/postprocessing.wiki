@@ -131,6 +131,6 @@ macros as usual, but should not define global variables or constants._
 
 If the camera of the associated `EffectPass` is a `PerspectiveCamera`, the macro
 `PERSPECTIVE_CAMERA` will be defined. Furthermore, the shader chunks
-[common](https://github.com/mrdoob/three.js/blob/dev/src/renderers/shaders/ShaderChunk/common.glsl)
-and [packing](https://github.com/mrdoob/three.js/blob/dev/src/renderers/shaders/ShaderChunk/packing.glsl)
+[common](https://github.com/mrdoob/three.js/blob/dev/src/renderers/shaders/ShaderChunk/common.glsl.js)
+and [packing](https://github.com/mrdoob/three.js/blob/dev/src/renderers/shaders/ShaderChunk/packing.glsl.js)
 are included in the fragment shader.
