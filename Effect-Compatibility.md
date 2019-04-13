@@ -2,7 +2,7 @@
 
 > The `EffectPass` prevents bad combinations of effects and informs the user if there's an issue.
 
-The effects that cannot be merged __with each other__ are `BokehEffect`, `RealisticBokehEffect`, `ChromaticAberrationEffect`, `GlitchEffect`, `PixelationEffect`, `ShockWaveEffect` and `SMAAEffect`. To use those effects together, you'll have to use multiple `EffectPass` instances.
+Convolution effects and effects that transform texture coordinates inside the fragment shader cannot be merged __with each other__. To use those effects together, you'll have to use multiple `EffectPass` instances.
 
 ## Discontinuities
 
