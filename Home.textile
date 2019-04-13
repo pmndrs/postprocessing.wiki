@@ -1,11 +1,8 @@
-*Build Tools*
-[[Rollup]]
-[[Webpack]]
-
 *Development*
+[[Build Setup]]
 [[Troubleshooting Black Screens]]
-[[Custom Effects]]
 [[Custom Passes]]
+[[Custom Effects]]
 [[Effect Compatibility]]
 
 *WebVR*
