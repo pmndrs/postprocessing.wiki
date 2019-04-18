@@ -1,6 +1,9 @@
+*Usage*
+[[Enabling and Disabling Effects]]
+[[Troubleshooting Black Screens]]
+
 *Development*
 [[Build Setup]]
-[[Troubleshooting Black Screens]]
 [[Custom Passes]]
 [[Custom Effects]]
 [[Effect Compatibility]]
