@@ -129,7 +129,7 @@ For more details on how to setup Webpack, take a look at the official [Webpack d
 
 ## Transpilation
 
-Always use [Babel](https://babeljs.io) to transpile your final bundle into ES5 code. Even if you are restricting yourself to only use ES5 syntax, you can't expect third-party libraries to avoid modern language features. Transpilation prevents certain code optimizations such as [tree-shaking](https://github.com/rollup/rollup#tree-shaking). Therefore, this libraries mainly provides untranspiled code.
+Always use [Babel](https://babeljs.io) to transpile your final bundle into ES5 code. Even if you are restricting yourself to only use ES5 syntax, you can't expect third-party libraries to avoid modern language features. Transpilation prevents certain code optimizations such as [tree-shaking](https://github.com/rollup/rollup#tree-shaking). Therefore, this library mainly provides untranspiled code.
 
 <details><summary>Example Configuration</summary>
 <p>
