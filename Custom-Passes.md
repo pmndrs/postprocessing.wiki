@@ -32,7 +32,7 @@ const myShaderPass = new ShaderPass(myShaderMaterial, "tDiffuse");
 </p>
 </details><br>
 
-An example that uses the [Kaleidoscope Shader](https://threejs.org/examples/js/shaders/KaleidoShader.js) from the three.js examples together with the `ShaderPass` can be found [here](https://jsfiddle.net/6sctr5yn/).
+An example that uses the [Kaleidoscope Shader](https://threejs.org/examples/js/shaders/KaleidoShader.js) from the three.js examples together with the `ShaderPass` can be found [here](https://jsfiddle.net/s7cq95bh/).
 
 ## Extending Pass
 
