@@ -134,3 +134,27 @@ If the camera of the associated `EffectPass` is a `PerspectiveCamera`, the macro
 [common](https://github.com/mrdoob/three.js/blob/dev/src/renderers/shaders/ShaderChunk/common.glsl.js)
 and [packing](https://github.com/mrdoob/three.js/blob/dev/src/renderers/shaders/ShaderChunk/packing.glsl.js)
 are included in the fragment shader.
+
+## WebGL Extensions
+
+Effects can enable a set of shader extensions via the `extensions` constructor option. The available [WebGLExtensions](https://vanruesc.github.io/postprocessing/public/docs/variable/index.html#static-variable-WebGLExtension) are `DERIVATIVES`, `FRAG_DEPTH`, `DRAW_BUFFERS` and `SHADER_TEXTURE_LOD`.
+
+<details><summary>Code Example</summary>
+<p>
+
+```js
+class MyEffect extends Effect {
+
+	constructor() {
+
+		super(name, fragmentShader, {
+			extensions: new Set([WebGLExtension.DERIVATIVES])
+		});
+
+	}
+
+}
+```
+
+</p>
+</details>
