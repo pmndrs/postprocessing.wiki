@@ -27,7 +27,7 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor)
 import { Uniform, Vector3 } from "three";
 import { Effect } from "postprocessing";
 
-// Using rollup-plugin-string to import text files.
+// Using rollup-plugin-glsl to import shader files.
 import fragment from "./shader.frag";
 
 export class CustomEffect extends Effect {
