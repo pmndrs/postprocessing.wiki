@@ -72,7 +72,7 @@ Effects may also provide a vertex shader that implements the following function:
 ```glsl
 void mainSupport();
 ```
-However, most effects do not need a vertex shader.
+However, most effects do not need a vertex shader. The screen UV coordinates can be retrieved from the `vUv` varying.
 
 ## Effect Attributes
 
@@ -124,6 +124,12 @@ The fragment shader has access to the following additional uniforms:
 ```glsl
 uniform sampler2D inputBuffer;
 uniform sampler2D depthBuffer;
+```
+
+The following varyings are reserved:
+
+```glsl
+varying vec2 vUv;
 ```
 
 _Effects may define custom uniforms, varyings, functions and preprocessor
