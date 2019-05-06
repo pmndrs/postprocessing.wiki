@@ -51,7 +51,9 @@ export class CustomEffect extends Effect {
 </p>
 </details>
 
-## Function Signatures
+## Shader Function Signatures
+
+### Fragment Shader
 
 Every effect must provide a fragment shader that implements at least one of these two functions:
 
@@ -67,12 +69,15 @@ void mainImage(const in vec4 inputColor, const in vec2 uv,
 	const in float depth, out vec4 outputColor);
 ```
 
+### Vertex Shader
+
 Effects may also provide a vertex shader that implements the following function:
 
 ```glsl
 void mainSupport();
 ```
-However, most effects do not need a vertex shader. The screen UV coordinates can be retrieved from the `vUv` varying.
+
+The screen UV coordinates can be retrieved from the [vUv](#uniforms-macros-and-varyings) varying.
 
 ## Effect Attributes
 
