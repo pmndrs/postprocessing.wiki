@@ -108,6 +108,7 @@ export class CustomMaterial extends ShaderMaterial {
 
 	}
 
+}
 ```
 
 ##### CustomPass.js
