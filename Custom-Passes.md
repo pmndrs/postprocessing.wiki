@@ -47,26 +47,91 @@ Inside the [render method](https://vanruesc.github.io/postprocessing/public/docs
 <details><summary>Custom Pass Code Example</summary>
 <p>
 
-```javascript
-import { Pass } from "postprocessing";
-import { MyMaterial } from "./MyMaterial.js";
+##### shader.vert
 
-export class MyPass extends Pass {
+```glsl
+varying vec2 vUv;
+
+void main() {
+
+	vUv = position.xy * 0.5 + 0.5;
+	gl_Position = vec4(position.xy, 1.0, 1.0);
+
+}
+```
+
+##### shader.frag
+
+```glsl
+uniform sampler2D inputBuffer;
+uniform vec3 weights;
+
+varying vec2 vUv;
+
+void main() {
+
+	vec4 texel = texture2D(inputBuffer, vUv);
+	gl_FragColor = vec4(texel.rgb * weights, texel.a);
+
+}
+```
+
+##### CustomMaterial.js
+
+```js
+import { ShaderMaterial, Uniform, Vector3 } from "three";
+
+// Using rollup-plugin-glsl to import shader files.
+import fragmentShader from "./shader.frag";
+import vertexShader from "./shader.vert";
+
+export class CustomMaterial extends ShaderMaterial {
 
 	constructor() {
 
-		super("MyPass");
+		super({
 
-		this.setFullscreenMaterial(new MyMaterial());
+			type: "CustomMaterial",
+
+			uniforms: {
+				inputBuffer: new Uniform(null),
+				weights: new Uniform(new Vector3())
+			},
+
+			fragmentShader,
+			vertexShader,
+
+			depthWrite: false,
+			depthTest: false
+
+		});
 
 	}
 
-	render(renderer, inputBuffer, outputBuffer, delta, stencilTest) {
+```
+
+##### CustomPass.js
+
+```js
+import { Pass } from "postprocessing";
+import { CustomMaterial } from "./CustomMaterial.js";
+
+export class CustomPass extends Pass {
+
+	constructor() {
+
+		super("CustomPass");
+
+		this.setFullscreenMaterial(new CustomMaterial());
+
+	}
+
+	render(renderer, inputBuffer, outputBuffer, deltaTime, stencilTest) {
 
 		const material = this.getFullscreenMaterial();
 		material.uniforms.inputBuffer.value = inputBuffer.texture;
 
-		const target = this.renderToScreen ? null : outputBuffer;
+		renderer.setRenderTarget(this.renderToScreen ? null : outputBuffer);
 		renderer.render(this.scene, this.camera, target);
 
 	}
