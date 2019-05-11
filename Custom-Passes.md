@@ -20,7 +20,7 @@ import { ShaderPass } from "postprocessing";
 const myShaderMaterial = new ShaderMaterial({
 
 	defines: { LABEL: "value" },
-	uniforms: { property: new Uniform(0) }
+	uniforms: { tDiffuse: new Uniform(null) },
 	vertexShader: "...",
 	fragmentShader: "..."
 
