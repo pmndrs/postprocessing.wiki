@@ -77,8 +77,6 @@ Effects may also provide a vertex shader that implements the following function:
 void mainSupport();
 ```
 
-The screen UV coordinates can be retrieved from the [vUv](#uniforms-macros-and-varyings) varying.
-
 ## Effect Attributes
 
 Some effects perform special operations inside the fragment shader or require additional resources. There are currently two [EffectAttributes](https://vanruesc.github.io/postprocessing/public/docs/variable/index.html#static-variable-EffectAttribute) available: `CONVOLUTION` and `DEPTH`. Most effects do not need to specify any attributes.
@@ -135,6 +133,12 @@ The following varyings are reserved:
 
 ```glsl
 varying vec2 vUv;
+```
+
+Available vertex attributes:
+
+```glsl
+attribute vec3 position;
 ```
 
 _Effects may define custom uniforms, varyings, functions and preprocessor
