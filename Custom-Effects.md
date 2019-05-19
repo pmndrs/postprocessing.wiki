@@ -77,6 +77,12 @@ Effects may also provide a vertex shader that implements the following function:
 void mainSupport();
 ```
 
+If you need access to the screen `uv` coordinates, use the following function signature:
+
+```glsl
+void mainSupport(const in vec2 uv);
+```
+
 ## Effect Attributes
 
 Some effects perform special operations inside the fragment shader or require additional resources. There are currently two [EffectAttributes](https://vanruesc.github.io/postprocessing/public/docs/variable/index.html#static-variable-EffectAttribute) available: `CONVOLUTION` and `DEPTH`. Most effects do not need to specify any attributes.
