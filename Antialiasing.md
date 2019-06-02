@@ -25,7 +25,7 @@ import { SMAAEffect } from "postprocessing";
 /**
  * Loads scene assets.
  *
- * @return {Promise} A promise that will be fulfilled as soon as all assets have been loaded.
+ * @return {Promise} Returns loaded assets when ready.
  */
 
 function load() {
@@ -86,6 +86,8 @@ function initialize(assets) {
 	);
 
 }
+
+load().then(initialize).catch(console.error);
 ```
 
 </p>
