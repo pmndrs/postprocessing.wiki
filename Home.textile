@@ -1,6 +1,7 @@
 *Usage*
 [[Enabling and Disabling Effects]]
 [[Troubleshooting Black Screens]]
+[[Antialiasing]]
 
 *Development*
 [[Build Setup]]
