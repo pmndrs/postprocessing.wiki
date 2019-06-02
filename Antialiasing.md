@@ -12,6 +12,85 @@ SMAA uses two data images as look-up-tables to detect aliasing artifacts. _"The 
 
 The `SMAAEffect` could theoretically generate these images, similar to how the `GlitchEffect` generates a default noise texture. However, generating these images procedurally takes a significant amount of time. Therefore, the pre-generated images are provided as plain strings that can be loaded quickly.
 
+
+<details><summary>How to load the SMAA images</summary>
+<p>
+
+##### shader.frag
+
+```js
+import { LoadingManager } from "three";
+import { SMAAEffect } from "postprocessing";
+
+/**
+ * Loads scene assets.
+ *
+ * @return {Promise} A promise that will be fulfilled as soon as all assets have been loaded.
+ */
+
+function load() {
+
+	const assets = new Map();
+	const loadingManager = new LoadingManager();
+
+	return new Promise((resolve, reject) => {
+
+		loadingManager.onError = reject;
+		loadingManager.onProgress = (item, loaded, total) => {
+
+			if(loaded === total) {
+
+				resolve(assets);
+
+			}
+
+		};
+
+		const searchImage = new Image(), areaImage = new Image();
+
+		searchImage.addEventListener("load", function() {
+
+			assets.set("smaa-search", this);
+			loadingManager.itemEnd("smaa-search");
+
+		});
+
+		areaImage.addEventListener("load", function() {
+
+			assets.set("smaa-area", this);
+			loadingManager.itemEnd("smaa-area");
+
+		});
+
+		loadingManager.itemStart("smaa-search");
+		loadingManager.itemStart("smaa-area");
+
+		searchImage.src = SMAAEffect.searchImageDataURL;
+		areaImage.src = SMAAEffect.areaImageDataURL;
+
+	});
+
+}
+
+/**
+ * Creates the scene.
+ *
+ * @param {Map} assets - Preloaded scene assets.
+ */
+
+function initialize(assets) {
+
+	const smaaEffect = new SMAAEffect(
+		assets.get("smaa-search"),
+		assets.get("smaa-area")
+	);
+
+}
+```
+
+</p>
+</details>
+
 If you want to know what the data images look like, you can find them here:
  - [area image](https://github.com/vanruesc/postprocessing/blob/master/src/images/smaa/area.png)
  - [search image](https://github.com/vanruesc/postprocessing/blob/master/src/images/smaa/search.cropped.png)
