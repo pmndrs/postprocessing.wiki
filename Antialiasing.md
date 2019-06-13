@@ -8,7 +8,9 @@ The [SMAA](https://github.com/iryoku/smaa) technique implements efficient antial
 
 ## SMAA Lookup Tables
 
-SMAA uses two data images as look-up-tables to detect aliasing artifacts. _"The technique focuses on handling each pattern in a very specific way (via look-up-tables), in order to minimize false positives in the pattern detection. Ultimately, this prevents antialiasing features that are not produced by jaggies, like texture details."_
+SMAA uses two data images as look-up-tables to detect aliasing artifacts. 
+
+> The technique focuses on handling each pattern in a very specific way (via look-up-tables), in order to minimize false positives in the pattern detection. Ultimately, this prevents antialiasing features that are not produced by jaggies, like texture details.
 
 The `SMAAEffect` could theoretically generate these images, similar to how the `GlitchEffect` generates a default noise texture. However, generating these images procedurally takes a significant amount of time. Therefore, the pre-generated images are provided as plain strings that can be loaded quickly.
 
