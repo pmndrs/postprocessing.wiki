@@ -6,7 +6,7 @@ Due to API changes in `three@0.102.0`, all `postprocessing` passes now use `WebG
 
 ## Render To Screen
 
-The `EffectComposer` is a tool for chaining passes. It's responsible for calling the render methods of all registered passes but it does not behave like a switch-case fall through mechanism and will not try to render something to screen by itself.
+The `EffectComposer` is a tool for chaining passes. It's responsible for calling the render methods of all registered passes but it does not behave like a fall through mechanism and will not try to render something to screen by itself.
 
 Every pass you add to the composer has an undisputable `renderToScreen` flag which defaults to `false`. You'll have to decide which of your passes should render to screen. If you explicitly deactivate a pass that was previously rendering to screen, you'll need to let another pass take over that role.
 
