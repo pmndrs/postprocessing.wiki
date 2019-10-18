@@ -38,15 +38,7 @@ function load() {
 	return new Promise((resolve, reject) => {
 
 		loadingManager.onError = reject;
-		loadingManager.onProgress = (item, loaded, total) => {
-
-			if(loaded === total) {
-
-				resolve(assets);
-
-			}
-
-		};
+		loadingManager.onLoad = () => resolve(assets);
 
 		const searchImage = new Image(), areaImage = new Image();
 
