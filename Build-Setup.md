@@ -45,7 +45,7 @@ export default [{
 	output: {
 		file: "build/bundle.js",
 		format: "iife",
-		globals: globals
+		globals
 	}
 
 }];
