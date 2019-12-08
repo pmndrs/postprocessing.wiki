@@ -113,7 +113,8 @@ Effects that fetch additional samples from the input buffer inside the fragment 
 
 ### Depth
 
-The `DEPTH` attribute must be specified by effects that require a depth texture. When the `EffectPass` encounters an effect with this attribute, it will request a depth texture from the `EffectComposer`. If your fragment shader implements the depth variant of the `mainImage` function, depth will be read automatically and the value will be provided to your `mainImage` function. In case you wish to sample depth at another coordinate, use the predefined function `float readDepth(const in vec2 uv)`. To calculate the view Z value based on depth, you can use the predefined function `float getViewZ(const in float depth)`.
+The `DEPTH` attribute must be specified by effects that require a depth texture. When the `EffectPass` encounters an effect with this attribute, it will request a depth texture from the `EffectComposer`. If your fragment shader implements the depth variant of the `mainImage` function, depth will be read automatically and the value will be provided to your `mainImage` function.  
+In case you wish to sample depth at another coordinate, use the predefined function `float readDepth(const in vec2 uv)`. To calculate the view Z based on depth, you can use the predefined function `float getViewZ(const in float depth)`.
 
 ## Uniforms, Macros and Varyings
 
