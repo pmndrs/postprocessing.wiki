@@ -134,7 +134,7 @@ export class CustomPass extends Pass {
 		material.uniforms.inputBuffer.value = inputBuffer.texture;
 
 		renderer.setRenderTarget(this.renderToScreen ? null : outputBuffer);
-		renderer.render(this.scene, this.camera, target);
+		renderer.render(this.scene, this.camera);
 
 	}
 
