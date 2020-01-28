@@ -101,6 +101,7 @@ export class CustomMaterial extends ShaderMaterial {
 			fragmentShader,
 			vertexShader,
 
+			toneMapped: false,
 			depthWrite: false,
 			depthTest: false
 
