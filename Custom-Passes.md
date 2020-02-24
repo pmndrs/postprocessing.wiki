@@ -73,6 +73,9 @@ void main() {
 	vec4 texel = texture2D(inputBuffer, vUv);
 	gl_FragColor = vec4(texel.rgb * weights, texel.a);
 
+	// Support automatic output encoding.
+	#include <encodings_fragment>
+
 }
 ```
 
