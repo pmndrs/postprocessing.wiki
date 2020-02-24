@@ -1,4 +1,5 @@
 *Usage*
+[[Rendering to Screen]]
 [[Enabling and Disabling Effects]]
 [[Antialiasing]]
 
