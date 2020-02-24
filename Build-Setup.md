@@ -15,10 +15,10 @@ If you don't have a personal preference, choose [Rollup](https://rollupjs.org) f
 "devDependencies": {
 	"@babel/core": "x.x.x",
 	"@babel/preset-env": "x.x.x",
+	"@rollup/plugin-node-resolve": "7.x.x",
 	"rollup": "x.x.x",
 	"rollup-plugin-babel": "x.x.x",
-	"rollup-plugin-minify": "x.x.x",
-	"rollup-plugin-node-resolve": "x.x.x"
+	"rollup-plugin-terser": "5.x.x"
 }
 ```
 
@@ -31,9 +31,9 @@ If you don't have a personal preference, choose [Rollup](https://rollupjs.org) f
 #### rollup.config.js
 
 ```js
+import resolve from "@rollup/plugin-node-resolve";
 import babel from "rollup-plugin-babel";
-import minify from "rollup-plugin-babel-minify";
-import resolve from "rollup-plugin-node-resolve";
+import { terser } from "rollup-plugin-terser";
 
 const globals = { three: "THREE" };
 
@@ -41,7 +41,7 @@ export default [{
 
 	input: "src/index.js",
 	external: Object.keys(globals),
-	plugins: [resolve(), babel(), minify()],
+	plugins: [resolve(), terser(), babel()],
 	output: {
 		file: "build/bundle.js",
 		format: "iife",
