@@ -1,6 +1,12 @@
-## Multisampled Render Targets
+## Multisample Antialiasing
 
-WebGL 1 doesn't support multisampled render targets. Therefore, the default antialiasing (MSAA) has no effect in post processing pipelines. It's recommended to set `antialias` to `false` when creating a `WebGLRenderer` for a post processing setup.
+WebGL 1 doesn't support multisampled render targets. Therefore, the default antialiasing (MSAA) has no effect in post processing pipelines. It's recommended to set the `antialias` flag to `false` when creating a `WebGLRenderer` for a post processing setup.
+
+If WebGL 2 is available, MSAA may be enabled via the `multisampling` constructor option of the `EffectComposer`. Although MSAA provides high quality antialiasing at low computational cost, it may produce visual artifacts when used with certain effects such as SSAO and should not be regarded as a blanket antialiasing solution. The following images show SSAO with and without MSAA enabled:
+
+| No MSAA | MSAA |
+|---------|------|
+| | |
 
 ## Subpixel Morphological Antialiasing
 
