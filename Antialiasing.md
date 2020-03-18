@@ -6,7 +6,7 @@ If WebGL 2 is available, MSAA may be enabled via the `multisampling` constructor
 
 | No MSAA | MSAA |
 |---------|------|
-| ![ssao](https://user-images.githubusercontent.com/9214917/76912353-ddedb800-68b3-11ea-8779-ef52c18d5ce7.jpg) | ![msaa+ssao](https://user-images.githubusercontent.com/9214917/76912348-d8906d80-68b3-11ea-9048-bc288c065d67.jpg) |
+| [![ssao](https://user-images.githubusercontent.com/9214917/76912353-ddedb800-68b3-11ea-8779-ef52c18d5ce7.jpg)](https://user-images.githubusercontent.com/9214917/76912353-ddedb800-68b3-11ea-8779-ef52c18d5ce7.jpg) | [![msaa+ssao](https://user-images.githubusercontent.com/9214917/76912348-d8906d80-68b3-11ea-9048-bc288c065d67.jpg)](https://user-images.githubusercontent.com/9214917/76912348-d8906d80-68b3-11ea-9048-bc288c065d67.jpg) |
 
 ## Subpixel Morphological Antialiasing
 
