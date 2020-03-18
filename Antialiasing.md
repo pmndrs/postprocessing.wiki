@@ -4,9 +4,9 @@ WebGL 1 doesn't support multisampled render targets. Therefore, the default anti
 
 If WebGL 2 is available, MSAA may be enabled via the `multisampling` constructor option of the `EffectComposer`. Although MSAA provides high quality antialiasing at low computational cost, it may produce visual artifacts when used with certain effects such as SSAO and should not be regarded as a blanket antialiasing solution. The following images show SSAO with and without MSAA enabled:
 
-| No MSAA | MSAA |
+| With MSAA | Without MSAA |
 |---------|------|
-| [![ssao](https://user-images.githubusercontent.com/9214917/76912353-ddedb800-68b3-11ea-8779-ef52c18d5ce7.jpg)](https://user-images.githubusercontent.com/9214917/76912353-ddedb800-68b3-11ea-8779-ef52c18d5ce7.jpg) | [![msaa+ssao](https://user-images.githubusercontent.com/9214917/76912348-d8906d80-68b3-11ea-9048-bc288c065d67.jpg)](https://user-images.githubusercontent.com/9214917/76912348-d8906d80-68b3-11ea-9048-bc288c065d67.jpg) |
+| [![msaa+ssao](https://user-images.githubusercontent.com/9214917/76912348-d8906d80-68b3-11ea-9048-bc288c065d67.jpg)](https://user-images.githubusercontent.com/9214917/76912348-d8906d80-68b3-11ea-9048-bc288c065d67.jpg) | [![ssao](https://user-images.githubusercontent.com/9214917/76912353-ddedb800-68b3-11ea-8779-ef52c18d5ce7.jpg)](https://user-images.githubusercontent.com/9214917/76912353-ddedb800-68b3-11ea-8779-ef52c18d5ce7.jpg) |
 
 ## Subpixel Morphological Antialiasing
 
