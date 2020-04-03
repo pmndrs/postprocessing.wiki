@@ -35,17 +35,13 @@ import resolve from "@rollup/plugin-node-resolve";
 import babel from "rollup-plugin-babel";
 import { terser } from "rollup-plugin-terser";
 
-const globals = { three: "THREE" };
-
 export default [{
 
 	input: "src/index.js",
-	external: Object.keys(globals),
 	plugins: [resolve(), terser(), babel()],
 	output: {
 		file: "build/bundle.js",
-		format: "iife",
-		globals
+		format: "iife"
 	}
 
 }];
@@ -94,10 +90,6 @@ module.exports = {
 		filename: "bundle.js"
 	},
 
-	externals: {
-		three: "THREE"
-	},
-
 	module: {
 		rules: [{
 			test: /\.js$/,
@@ -105,10 +97,7 @@ module.exports = {
 				path.resolve(__dirname, "src")
 			],
 			use: {
-				loader: "babel-loader",
-				options: {
-					presets: ["@babel/preset-env"]
-				}
+				loader: "babel-loader"
 			}
 		}]
 	},
