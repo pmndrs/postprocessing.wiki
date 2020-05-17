@@ -15,9 +15,9 @@ If you don't have a personal preference, choose [Rollup](https://rollupjs.org) f
 "devDependencies": {
 	"@babel/core": "x.x.x",
 	"@babel/preset-env": "x.x.x",
+	"@rollup/plugin-babel": "x.x.x",
 	"@rollup/plugin-node-resolve": "x.x.x",
 	"rollup": "x.x.x",
-	"rollup-plugin-babel": "x.x.x",
 	"rollup-plugin-terser": "x.x.x"
 }
 ```
