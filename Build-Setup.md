@@ -31,14 +31,16 @@ If you don't have a personal preference, choose [Rollup](https://rollupjs.org) f
 #### rollup.config.js
 
 ```js
+import babel from "@rollup/plugin-babel";
 import resolve from "@rollup/plugin-node-resolve";
-import babel from "rollup-plugin-babel";
 import { terser } from "rollup-plugin-terser";
 
 export default [{
 
 	input: "src/index.js",
-	plugins: [resolve(), terser(), babel()],
+	plugins: [resolve(), terser(), babel({
+		babelHelpers: "bundled"
+	})],
 	output: {
 		file: "build/bundle.js",
 		format: "iife"
