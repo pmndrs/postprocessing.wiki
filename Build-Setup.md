@@ -125,22 +125,14 @@ Code transpilation prevents certain optimizations such as [tree-shaking](https:/
 <details><summary>Example Configuration</summary>
 <p>
 
-#### babel.config.js
+#### babel.config.json
 
-```js
-module.exports = function(api) {
-
-	api.cache.forever();
-
-	return {
-		compact: false,
-		comments: false,
-		presets: [
-			["@babel/preset-env"]
-		]
-	};
-
-};
+```json
+{
+	"compact": false,
+	"comments": false,
+	"presets": ["@babel/preset-env"]
+}
 ```
 
 For more information, please refer to the [Babel documentation](https://babeljs.io/docs/en/config-files).
