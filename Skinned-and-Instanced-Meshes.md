@@ -7,3 +7,12 @@ import { OverrideMaterialManager } from "postprocessing";
 
 OverrideMaterialManager.workaroundEnabled = true;
 ```
+
+This will fix override materials for passes and materials that use them. If you don't use effects that use override materials, the workaround will remain inactive. The following effects and passes currently rely on override materials:
+- OutlineEffect
+- SSAOEffect
+- SelectiveBloomEffect
+- DepthPass
+- NormalPass
+
+_It's recommended to enable the workaround at all times._
