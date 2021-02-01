@@ -1,126 +1,87 @@
 ## Bundling
 
-This library exposes a standard `main` ES5 bundle for backwards compatibility as well as the default `module` [entry point](https://github.com/vanruesc/postprocessing/blob/master/package.json#L6-L7) for modern bundlers such as Rollup and Webpack.
+This library exposes a `main` CJS bundle for backwards compatibility as well as a `module` [entry point](https://github.com/vanruesc/postprocessing/blob/master/package.json#L6-L7) for modern bundling tools that support module resolution. The CJS bundles that are included in the NPM package are deprecated and will be removed in the next major release.
 
-### Rollup
+To get started, pick a bundler of your choice:
+- [esbuild](https://github.com/evanw/esbuild)
+- [swc](https://github.com/swc-project/swc)
+- [rollup](https://github.com/rollup/rollup)
+- [webpack](https://github.com/webpack/webpack)
+- [parcel](https://parceljs.org/)
 
-If you don't have a personal preference, choose [Rollup](https://rollupjs.org) for bundling.  
+This list is not exhaustive, so feel free to look around for another tool that best serves your needs.
 
-<details><summary>Required Development Dependencies</summary>
+### Example
+
+The following example uses `esbuild` for bundling.
+
+<details><summary>Required Dependencies</summary>
 <p>
 
 #### package.json
 
 ```json
+"dependencies": {
+	"postprocessing": "x.x.x",
+	"three": "x.x.x"
+},
 "devDependencies": {
-	"@babel/core": "x.x.x",
-	"@babel/preset-env": "x.x.x",
-	"@rollup/plugin-babel": "x.x.x",
-	"@rollup/plugin-node-resolve": "x.x.x",
-	"rollup": "x.x.x",
-	"rollup-plugin-terser": "x.x.x"
+	"esbuild": "x.x.x"
 }
 ```
 
 </p>
 </details>
 
-<details><summary>Example Configuration</summary>
+<details><summary>Example App</summary>
 <p>
 
-#### rollup.config.js
+#### src/app.js
 
 ```js
-import babel from "@rollup/plugin-babel";
-import resolve from "@rollup/plugin-node-resolve";
-import { terser } from "rollup-plugin-terser";
-
-export default [{
-
-	input: "src/index.js",
-	plugins: [resolve(), terser(), babel({
-		babelHelpers: "bundled"
-	})],
-	output: {
-		file: "build/bundle.js",
-		format: "iife"
-	}
-
-}];
+import { EffectComposer } from "postprocessing";
+console.log(EffectComposer);
 ```
-
-For more information, see the official [Rollup documentation](https://rollupjs.org/#command-line-reference).
 
 </p>
 </details>
 
-### Webpack
-
-If your project imports code from third-party libraries, make sure that those libraries are __not__ excluded from the transpilation process. Don't exclude the entire `/node_modules/` directory.
-
-<details><summary>Required Development Dependencies</summary>
+<details><summary>Build Scripts</summary>
 <p>
 
 #### package.json
-
 ```json
-"devDependencies": {
-	"@babel/core": "x.x.x",
-	"@babel/preset-env": "x.x.x",
-	"babel-loader": "x.x.x",
-	"webpack": "x.x.x"
+"scripts": {
+	"build": "esbuild src/app.js --bundle --minify --outfile=dist/app.js"
 }
 ```
 
 </p>
 </details>
 
-<details><summary>Example Configuration</summary>
-<p>
+Now use `npm run build` to generate the optimized code bundle which can be included in an HTML file to run it in a browser.
 
-#### webpack.config.js
+For more information about configuration, features and plugins, see the official documentation of your chosen bundler.
 
-```js
-const path = require("path");
-const webpack = require("webpack");
-
-module.exports = {
-
-	entry: "./src/index.js",
-
-	output: {
-		filename: "bundle.js"
-	},
-
-	module: {
-		rules: [{
-			test: /\.js$/,
-			include: [
-				path.resolve(__dirname, "src")
-			],
-			use: {
-				loader: "babel-loader"
-			}
-		}]
-	},
-
-	plugins: [
-		new webpack.optimize.UglifyJsPlugin({
-			include: /\.js$/
-		})
-	]
-
-};
-```
-
-For more details on how to setup Webpack, take a look at the official [Webpack documentation](https://webpack.js.org/configuration/).
-
-</p>
-</details>
 
 ## Transpilation
 
-Code transpilation prevents certain optimizations such as [tree-shaking](https://github.com/rollup/rollup#tree-shaking). Therefore, this library primarily provides untranspiled code in the form of modules. It's recommended to use [Babel](https://babeljs.io) or a similar tool to transpile your final bundle into ES5 code.
+Code transpilation prevents certain optimizations such as [tree-shaking](https://github.com/rollup/rollup#tree-shaking). Therefore, this library provides untranspiled code in the form of modules. If you want your app to run in older browsers, you can use [Babel](https://babeljs.io) or a similar tool to transpile your final bundle into ES5 code.
+
+<details><summary>Required Dependencies</summary>
+<p>
+
+#### package.json
+
+```json
+"devDependencies": {
+	"@babel/core": "x.x.x",
+	"@babel/preset-env": "x.x.x"
+}
+```
+
+</p>
+</details>
 
 <details><summary>Example Configuration</summary>
 <p>
@@ -135,7 +96,7 @@ Code transpilation prevents certain optimizations such as [tree-shaking](https:/
 }
 ```
 
-For more information, please refer to the [Babel documentation](https://babeljs.io/docs/en/config-files).
+For more information, please refer to the [Babel documentation](https://babeljs.io/docs/en/config-files). You will also need a plugin for your bundler to integrate the transpilation process in your build setup.
 
 </p>
 </details>
