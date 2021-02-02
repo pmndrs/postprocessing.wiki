@@ -13,7 +13,7 @@ This list is not exhaustive, so feel free to look around for another tool that b
 
 ### Example
 
-The following example uses `esbuild` for bundling.
+The following basic example uses `esbuild` for bundling.
 
 <details><summary>Required Dependencies</summary>
 <p>
@@ -59,7 +59,7 @@ console.log(EffectComposer);
 </p>
 </details>
 
-Now use `npm run build` to generate the optimized code bundle which can be included in an HTML file to run it in a browser.
+Use `npm run build` to generate the code bundle. Include the file in an HTML file to run it in a browser.
 
 For more information about configuration, features and plugins, see the official documentation of your chosen bundler.
 
