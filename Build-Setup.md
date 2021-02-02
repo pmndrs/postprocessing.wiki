@@ -7,7 +7,7 @@ To get started, pick a bundler of your choice:
 - [swc](https://github.com/swc-project/swc)
 - [rollup](https://github.com/rollup/rollup)
 - [webpack](https://github.com/webpack/webpack)
-- [parcel](https://parceljs.org/)
+- [parcel](https://github.com/parcel-bundler/parcel)
 
 This list is not exhaustive, so feel free to look around for another tool that best serves your needs.
 
