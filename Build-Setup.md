@@ -9,7 +9,7 @@ To get started, pick a bundler of your choice:
 - [webpack](https://github.com/webpack/webpack)
 - [parcel](https://github.com/parcel-bundler/parcel)
 
-This list is not exhaustive, so feel free to look around for another tool that best serves your needs.
+This list is not exhaustive, so feel free to look around for another tool that best suits your needs.
 
 ### Example
 
