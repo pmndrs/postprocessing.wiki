@@ -4,6 +4,11 @@
 
 [Repository](https://github.com/slammayjammay/hyper-postprocessing)&ensp;&middot;&ensp;[@slammayjammay](https://github.com/slammayjammay)
 
+## react-postprocessing
+
+> A postprocessing wrapper for [react-three-fiber](https://github.com/pmndrs/react-three-fiber).
+
+[Repository](https://github.com/pmndrs/react-postprocessing)&ensp;&middot;&ensp;[@Poimandres](https://github.com/pmndrs)
 
 ## three-material-editor
 
