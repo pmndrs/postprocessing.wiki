@@ -1,6 +1,6 @@
 # Community Plugins & Tools
 
-## hyper-postprocessing [@slammayjammay](https://github.com/slammayjammay)
+## hyper-postprocessing
 
 > A [Hyper](https://github.com/vercel/hyper) plugin that makes it easy to attach fragment shaders to the terminal window.  
 
