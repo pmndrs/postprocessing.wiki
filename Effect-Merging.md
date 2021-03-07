@@ -8,18 +8,18 @@ Effect merging can drastically increase pixel throughput as it reduces the amoun
 
 The `EffectPass` sorts effects based on whether or not they read data from the input buffer or rely on depth. Other effects will be rendered in the order in which they were added. The recommended order for common effects is as follows:
 
-1. SMAA
-2. SSR (NYI)
-3. SSAO
-4. DoF
-5. Motion Blur (NYI)
-6. Chromatic Aberration
-7. Bloom
-8. God Rays
-9. Vignette
-10. Tone Mapping
-11. LUT / Color Grading
-12. Noise / Film Grain
+- SMAA
+- SSR (NYI)
+- SSAO
+- DoF
+- Motion Blur (NYI)
+- Chromatic Aberration
+- Bloom
+- God Rays
+- Vignette
+- Tone Mapping
+- LUT / Color Grading
+- Noise / Film Grain
 
 ## Effect Compatibility
 
