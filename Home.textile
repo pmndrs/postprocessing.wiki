@@ -8,7 +8,7 @@
 [[Build Setup]]
 [[Custom Passes]]
 [[Custom Effects]]
-[[Effect Compatibility]]
+[[Effect Merging]]
 
 *WebVR*
 [[A‐Frame]]
