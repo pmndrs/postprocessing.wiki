@@ -4,7 +4,7 @@ The [Effect framework](https://github.com/vanruesc/postprocessing/wiki/Custom-Ef
 
 ## Effect Execution Order
 
-Effect merging can drastically improve performance by reducing the amount of fullscreen render operations but it doesn't work for every effect combination - it's sometimes necessary to split effects into separate passes to achieve optimal results. For instance, SMAA should usually be applied first to avoid conflicts with other effects but some effects may introduce new aliasing artifacts at a later stage. If that'ts the case, it can be better to run these effects in a separate pass before SMAA.
+Effect merging can drastically improve performance by reducing the amount of fullscreen render operations, but it's sometimes necessary to split effects into separate passes to achieve optimal results. For instance, SMAA is usually applied first to avoid conflicts with other effects but some effects can introduce new aliasing artifacts at a later stage. If that's the case, it can be better to run these effects in a separate pass before SMAA.
 
 The `EffectPass` sorts effects based on whether or not they read data from the input buffer or rely on depth. Other effects will be rendered in the order in which they were added. The recommended order for common effects is as follows:
 
