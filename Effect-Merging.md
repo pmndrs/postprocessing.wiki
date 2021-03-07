@@ -1,10 +1,10 @@
 ## How It Works
 
-The [Effect framework](https://github.com/vanruesc/postprocessing/wiki/Custom-Effects) defines a simple shader format for easy merging. The merging process gathers and prefixes functions, varyings, uniforms and macros to produce a single compound shader. This shader processes texels from an input buffer which usually contains the rendered scene colors. As each texel passes through the effect function chain, intermediate results are blended with previous results. The final result is written to an output buffer or to screen.
+The [Effect framework](https://github.com/vanruesc/postprocessing/wiki/Custom-Effects) defines a simple shader format for easy merging. Effects are merged into a single compound shader by gathering and prefixing functions, varyings, uniforms and macros. This shader is then used to process texels from an input buffer which usually contains the rendered scene colors. Texels pass through the effect function chain while intermediate results are blended with previous results. The final result is written to an output buffer or to screen.
 
 ## Effect Execution Order
 
-Effect merging can drastically increase pixel throughput as it reduces the amount of fullscreen render operations per frame. This, however, is still just a tool for you to improve performance. Sometimes, you'll need to split effects into separate passes to achieve the best results. For instance, SMAA should usually be applied first to avoid conflicts with other effects, but some effects may introduce new aliasing artifacts further down the line. If that's the case, it can be a better option to run these effects in a separate pass before SMAA.
+Effect merging can drastically increase pixel throughput as it reduces the amount of fullscreen render operations per frame. This, however, is still just a tool to improve performance. Sometimes, you'll need to split effects into separate passes to achieve the best results. For instance, SMAA should usually be applied first to avoid conflicts with other effects, but some effects may introduce new aliasing artifacts further down the line. If that's the case, it can be a better option to run these effects in a separate pass before SMAA.
 
 The `EffectPass` sorts effects based on whether or not they read data from the input buffer or rely on depth. Other effects will be rendered in the order in which they were added. The recommended order for common effects is as follows:
 
