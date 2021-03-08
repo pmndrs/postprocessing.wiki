@@ -27,7 +27,7 @@ The `EffectPass` sorts effects based on whether or not they read data from the i
 
 Convolution effects and effects that transform texture coordinates inside the fragment shader cannot be merged with each other. To use such effects together, you'll need to use multiple `EffectPass` instances. While it's technically possible to merge all effects, some combinations will produce undesired results in the form of visual discontinuities and artifacts.
 
-The following example shows a problematic combination of a `PixelationEffect` that transforms texture coordinates in the fragment shader and an `SMAAEffect` that reads data from the input buffer:
+The following example shows a problematic combination of a `PixelationEffect` that transforms texture coordinates and an `SMAAEffect` that reads data from the input buffer:
 
 | SMAA | with Pixelation | Exaggerated Pixelation |
 |-|-|-|
