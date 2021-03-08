@@ -25,13 +25,15 @@ The `EffectPass` sorts effects based on whether or not they read data from the i
 
 > The `EffectPass` prevents bad combinations of effects and informs the user about potential issues. 
 
-Convolution effects and effects that transform texture coordinates inside the fragment shader cannot be merged with each other. To use such effects together, you'll need to use multiple `EffectPass` instances. While it's technically possible to merge all effects, some combinations will produce undesired results in the form of visual discontinuities and artifacts. The following example shows a problematic combination of a `PixelationEffect` and an `SMAAEffect`:
+Convolution effects and effects that transform texture coordinates inside the fragment shader cannot be merged with each other. To use such effects together, you'll need to use multiple `EffectPass` instances. While it's technically possible to merge all effects, some combinations will produce undesired results in the form of visual discontinuities and artifacts.
+
+The following example shows a problematic combination of a `PixelationEffect` that transforms texture coordinates in the fragment shader and an `SMAAEffect` that reads data from the input buffer:
 
 | SMAA | with Pixelation | Exaggerated Pixelation |
 |-|-|-|
 | [![uv01](https://user-images.githubusercontent.com/9214917/110244207-e6744e00-7f5d-11eb-8ff2-cb700a11b1c2.jpg)](https://user-images.githubusercontent.com/9214917/110244207-e6744e00-7f5d-11eb-8ff2-cb700a11b1c2.jpg) | [![uv02](https://user-images.githubusercontent.com/9214917/110244211-eecc8900-7f5d-11eb-8863-26ce7da1ed22.jpg)](https://user-images.githubusercontent.com/9214917/110244211-eecc8900-7f5d-11eb-8863-26ce7da1ed22.jpg) | [![uv03](https://user-images.githubusercontent.com/9214917/110244214-f1c77980-7f5d-11eb-8e28-38c1a91f9739.jpg)](https://user-images.githubusercontent.com/9214917/110244214-f1c77980-7f5d-11eb-8e28-38c1a91f9739.jpg) |
 
-The `PixelationEffect` transforms texture coordinates in the fragment shader and passes them to the `SMAAEffect` which calculates its own coordinate offsets to blend texels with neighboring texels from the input buffer. This calculation is unaware of the fact that the main coordinates are warped. As a result, the antialiased lines show up as artifacts in the final image. To better highlight the artifacts, the image on the right shows an extreme case where the `PixelationEffect` reduces the scene into a single grey pixel.
+The `SMAAEffect` calculates its own coordinate offsets to blend texels with neighboring texels from the input buffer and is unaware of the fact that the main coordinates have been warped. As a result, the antialiased lines show up as artifacts in the final image. To better highlight the artifacts, the image on the right shows an extreme case where the `PixelationEffect` reduces the scene into a single grey pixel.
 
 There is no feasible way to ensure that all custom texture coordinate calculations go through the same transformation. The best solution is to render these effects in separate passes.
 
