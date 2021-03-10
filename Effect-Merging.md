@@ -1,6 +1,6 @@
 ## How It Works
 
-The [Effect framework](https://github.com/vanruesc/postprocessing/wiki/Custom-Effects) defines a simple shader format for easy merging via the [EffectPass](https://vanruesc.github.io/postprocessing/public/docs/class/src/passes/EffectPass.js~EffectPass.html). Effects are merged into a single compound shader by gathering and prefixing shader functions, varyings, uniforms and macros. The shader is then used to process texels from an input buffer which usually contains the rendered scene colors. Texels pass through the effect function chain and intermediate results are blended with previous results. The final result is written to an output buffer or to screen.
+The [Effect framework](https://github.com/vanruesc/postprocessing/wiki/Custom-Effects) defines a simple shader format for easy merging via the [EffectPass](https://vanruesc.github.io/postprocessing/public/docs/class/src/passes/EffectPass.js~EffectPass.html). Effects are merged into a single compound shader by gathering and prefixing shader functions, varyings, uniforms, macros and blend functions. The shader is then used to process texels from an input buffer which usually contains the rendered scene colors. Texels pass through the effect function chain and intermediate results are blended with previous results. The final result is written to an output buffer or to screen.
 
 ## Effect Execution Order
 
