@@ -68,5 +68,5 @@ function initialize(assets) {
 
 }
 
-load().then(initialize).catch(console.error);
+load().then(initialize).catch((e) => console.error(e));
 ```
