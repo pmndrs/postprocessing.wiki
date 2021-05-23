@@ -25,7 +25,7 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor)
 
 ```js
 import { Uniform, Vector3 } from "three";
-import { Effect } from "postprocessing";
+import { BlendFunction, Effect } from "postprocessing";
 
 // Using rollup-plugin-glsl to import shader files.
 import fragmentShader from "./shader.frag";
@@ -36,6 +36,7 @@ export class CustomEffect extends Effect {
 
 		super("CustomEffect", fragmentShader, {
 
+			blendFunction: BlendFunction.Normal,
 			uniforms: new Map([
 				["weights", new Uniform(new Vector3())]
 			])
@@ -148,14 +149,15 @@ Available vertex attributes:
 attribute vec3 position;
 ```
 
-_Effects may define custom uniforms, varyings, functions and preprocessor
-macros as usual, but should not define global variables or constants._
+Available macros:
 
-If the camera of the associated `EffectPass` is a `PerspectiveCamera`, the macro
-`PERSPECTIVE_CAMERA` will be defined. Furthermore, the shader chunks
-[common](https://github.com/mrdoob/three.js/blob/dev/src/renderers/shaders/ShaderChunk/common.glsl.js)
-and [packing](https://github.com/mrdoob/three.js/blob/dev/src/renderers/shaders/ShaderChunk/packing.glsl.js)
-are included in the fragment shader.
+- If the camera of the associated `EffectPass` is a `PerspectiveCamera`, the macro `PERSPECTIVE_CAMERA` will be defined.
+- If the composer uses `HalfFloatType` frame buffers, the macro `FRAMEBUFFER_PRECISION_HIGH` will be defined.
+
+_Effects may define custom uniforms, varyings, functions and preprocessor macros as usual, but should not define global variables or constants._
+
+Furthermore, the shader chunks [common](https://github.com/mrdoob/three.js/blob/dev/src/renderers/shaders/ShaderChunk/common.glsl.js)
+and [packing](https://github.com/mrdoob/three.js/blob/dev/src/renderers/shaders/ShaderChunk/packing.glsl.js) are included in the fragment shader by default.
 
 ## WebGL Extensions
 
