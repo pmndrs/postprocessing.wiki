@@ -15,4 +15,4 @@ This will fix override materials for passes and materials that use them. If you 
 - DepthPass
 - NormalPass
 
-_It's recommended to enable the workaround at all times._
+_It's recommended to enable the workaround before the render loop starts._
