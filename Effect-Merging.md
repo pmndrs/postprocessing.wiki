@@ -35,9 +35,9 @@ While it's technically possible to merge all kinds of effects, some combinations
 
 | + | UV Transform | Convolution | Other |
 |-|:-:|:-:|:-:|
-| __UV Transform__ | ✔️ | ❌ | ✔️ |
-| __Convolution__ | ❌ | ❌ | ✔️ |
-| __Other__ | ✔️ | ✔️ | ✔️ |
+| __UV Transform__ | :heavy_check_mark: | :x: | :heavy_check_mark: |
+| __Convolution__ | :x: | :x: | :heavy_check_mark: |
+| __Other__ | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
 
 <sub>UV Transform = Modifies screen coordinates  
 Convolution = Reads data from input buffer</sub>
@@ -56,7 +56,7 @@ There is no feasible way to ensure that all custom texture coordinate calculatio
 
 ### Convolution + Convolution
 
-Combining convolution effects leads to incorrect results because the contents of the input buffer remain constant during shading. A convolution pass reads additional data from the input buffer and applies it to the current texel. If two convolution effects are executed in the same shader, then the second one will work with outdated data. To better illustrate this problem, consider the following example:
+Combining convolution effects leads to incorrect results because the contents of the input buffer remain unchanged while the `EffectPass` is running. A convolution effect reads additional data from the input buffer and applies it to the current texel. If two convolution effects are executed in the same shader, then the second one will work with outdated data. To better illustrate this problem, consider the following example:
 
 <details><summary>Merging Convolution Operators</summary>
 <p>
