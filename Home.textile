@@ -2,7 +2,7 @@
 [[Rendering to Screen]]
 [[Enabling and Disabling Effects]]
 [[Antialiasing]]
-[[Skinned and Instanced Meshes]]
+[[Override Materials]]
 
 *Development*
 [[Build Setup]]
