@@ -23,6 +23,7 @@ The `EffectPass` sorts effects based on whether or not they read data from the i
 - Tone Mapping
 - LUT / Color Grading
 - Noise / Film Grain
+- PixelationEffect
 
 </p>
 </details>
